@@ -13,7 +13,7 @@
 
   function translate(text){
     if (lang !== "en" || !text || typeof text !== "string") return text;
-    if (!VN_RE.test(text)) return text;
+    if (!VN_RE.test(text) && !/Cung Binh|Xem Intro|Dame Kim/.test(text)) return text;
     if (cache.has(text)) return cache.get(text);
     var out = text;
     var trimmed = text.trim();
