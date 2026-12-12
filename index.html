@@ -3946,6 +3946,8 @@ function renderBattle() {
   var originals = new WeakMap();
   function translateNode(node){
     if (node.nodeType === 3) {
+      var pn = node.parentNode && node.parentNode.nodeName;
+      if (pn === "SCRIPT" || pn === "STYLE" || node.nodeValue.length > 2000) return;
       if (!originals.has(node)) originals.set(node, node.nodeValue);
       var orig = originals.get(node);
       var next = lang === "en" ? translate(orig) : orig;
