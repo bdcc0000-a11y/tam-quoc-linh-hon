@@ -3,6 +3,7 @@
 (function(){
   var DICT = __I18N_DICT__;
   Object.assign(DICT, {"Cung Binh":"Archer","Kiếm Binh":"Swordsman","Thương Binh":"Spearman","Kỵ Binh":"Cavalry","Hổ Báo Kỵ":"Tiger Leopard Cavalry","Vô Đương Phi Binh":"Peerless Flying Cavalry","Dame Kim":"Metal Damage","Xem Intro":"Watch Intro","Hồn:":"Soul:","Duyên đội ta":"Our team bond","Duyên:":"Bond:"});
+  Object.assign(DICT, {"BẠCH VŨ":"BACH VU","QUAN VŨ":"GUAN YU","HỒNG DIỆP":"HONG DIEP","MỘC":"WOOD","THỦY":"WATER","HỎA":"FIRE","THỔ":"EARTH","PHONG":"WIND","LÍNH:":"TROOP:","BẠCH SHIELD":"WHITE SHIELD","BẠCH GIÁP":"WHITE-ARMORED","HỔ BÁO":"TIGER LEOPARD","Dame AoE":"AoE Damage"});
   var KEYS = Object.keys(DICT).sort(function(a,b){return b.length-a.length;});
   var VN_RE = /[àáâãèéêìíòóôõùúýăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
   var cache = new Map();
