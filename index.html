@@ -3131,7 +3131,8 @@ function endTurn() {
 }
 
 async function runEnemyTurn() {
-  if (turn !== "enemy" || busy || gameOver || isPaused) return;
+  if (turn !== "enemy" || gameOver || isPaused) return;
+  if (busy) { setTimeout(runEnemyTurn, 450); return; }
   // AI automatically activates Soul Fusion (Free Action!) when Soul reaches 100%!
   for (let i = 2; i <= 3; i++) {
     const u = units[i];
@@ -3142,7 +3143,7 @@ async function runEnemyTurn() {
     }
   }
   // Enemy can also trigger Duo Combo at 100% Rage!
-  if (enemyDuoRage >= 100) { await executeDuoCombo("enemy"); return; }
+  if (enemyDuoRage >= 100 && getAlive("enemy").length >= 2) { await executeDuoCombo("enemy"); return; }
   const eTeam = getAlive("enemy");
   const needHeal = eTeam.some(x => x.hp < x.maxHp * 0.85);
   for (let i = 2; i <= 3; i++) {
@@ -3430,7 +3431,20 @@ function drawGem(x, y, cell, selected, hinted) {
 // MAIN LOOP
 let lastT = performance.now();
 const useTurnTimer = false;
-let _enemyIdleT = 0, _busyT = 0;
+let _enemyIdleT = 0, _busyT = 0, _wdBusySince = 0;
+setInterval(() => {
+  try {
+    if (typeof units === "undefined" || units.length !== 4 || gameOver || isPaused) return;
+    if (turn === "enemy" && !busy) runEnemyTurn();
+    if (busy) {
+      if (!_wdBusySince) _wdBusySince = Date.now();
+      else if (Date.now() - _wdBusySince > 12000) {
+        _wdBusySince = 0; busy = false;
+        if (turn === "enemy") setTimeout(runEnemyTurn, 300);
+      }
+    } else _wdBusySince = 0;
+  } catch(e) {}
+}, 700);
 function battleLoop(now) {
   const rawDt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
   const dt = isPaused ? 0 : rawDt * speedMult;
