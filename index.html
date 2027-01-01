@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Linh Hồn" />
+<meta name="theme-color" content="#070b14" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
 <title>Tam Quốc Linh Hồn v2 (khiên giáp TKGO) - Xếp Kim Cương 2vs2</title>
 <meta name="description" content="Tam Quốc Linh Hồn — game xếp ngọc đấu 2vs2: ghép ngọc triệu hồi anh linh Quan Vũ, Lữ Bố, Điêu Thuyền, Hồn Nhập hóa thần, Hợp Kích Song Tướng. Chơi ngay trên trình duyệt, không cần tải.">
 <meta property="og:type" content="website">
@@ -4048,5 +4054,12 @@ function renderBattle() {
 })();
 </script>
 
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
